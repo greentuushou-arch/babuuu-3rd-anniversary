@@ -648,3 +648,8 @@ body::after{background-image:radial-gradient(circle,rgba(255,255,255,.55) 0 2px,
 .end__photo img{display:block;width:100%;height:auto}
 .end__photo+.end__pals{margin-top:-34px;position:relative}
 @media (max-width:520px){.end__photo{border-radius:18px}.end__photo+.end__pals{margin-top:-26px}}
+
+/* ディズニー傘：支給写真(800x900)をそのままの比率で */
+.cp--disney .gift__img{aspect-ratio:8/9}
+.cp--disney .gift__img img{object-fit:cover}
+.tile__img--photo img{object-fit:cover;object-position:50% 20%}
