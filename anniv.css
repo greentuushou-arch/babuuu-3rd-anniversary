@@ -637,3 +637,8 @@ body::after{background-image:radial-gradient(circle,rgba(255,255,255,.55) 0 2px,
   .cp__lead--txt{font-size:16px;text-align:left}
 }
 .facts__em{display:block;margin-top:4px;color:var(--xred);font-weight:800;font-size:18px}
+
+/* 「レビューキャンペーン」は1行に収める */
+.cp--try .cp__ttl--big{font-size:50px;letter-spacing:.02em;white-space:nowrap}
+@media (max-width:520px){.cp--try .cp__ttl--big{font-size:31px;letter-spacing:0}}
+@media (max-width:370px){.cp--try .cp__ttl--big{font-size:28px}}
