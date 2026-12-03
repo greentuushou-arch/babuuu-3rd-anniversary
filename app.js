@@ -62,7 +62,7 @@
     else state = '結果発表中';
     $('senkyoState').textContent = state;
     $('senkyoSched').innerHTML = '<span class="nw">途中経過は随時更新</span>　<span class="nw">結果発表 ' + jst(s.finalDate).md + '(' + jst(s.finalDate).wd + ')</span>';
-    $('senkyoNote').textContent = '投票すると、' + jst(s.couponStart).md + '〜' + jst(s.couponEnd).md + 'に店内で使えるクーポンを獲得できます';
+    $('senkyoNote').textContent = '投票すると' + jst(s.couponStart).md + '〜' + jst(s.couponEnd).md + 'に店内で使えるクーポンを獲得できます';
     const board = $('board');
     for (let i = 0; i < 12; i++) {
       const p = tint(el('span', 'post', '<b>' + (i + 1) + '</b>'), BOARD_TINTS[i % 3]);
