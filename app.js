@@ -19,6 +19,7 @@
     return { md: (d.getUTCMonth() + 1) + '/' + d.getUTCDate(), wd: WEEK[d.getUTCDay()], hm };
   }
   const dayHtml = (iso) => { const t = jst(iso); return '<b>' + t.md + '</b>(' + t.wd + ')'; };
+  const dayTimeHtml = (iso) => dayHtml(iso) + ' ' + jst(iso).hm.replace(/^0/, '');
 
   function el(tag, cls, html) {
     const n = document.createElement(tag);
@@ -49,19 +50,19 @@
   function renderSenkyo() {
     const s = data.senkyo;
     const now = Date.now();
-    const term = dayHtml(s.start) + ' 〜 ' + dayHtml(s.end);
+    const term = dayTimeHtml(s.start) + '〜' + dayTimeHtml(s.end);
     document.querySelectorAll('.js-senkyo-term').forEach((n) => { n.innerHTML = term; });
     document.querySelectorAll('.js-senkyo').forEach((a) => {
       if (s.url) { a.href = s.url; } else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
     });
     $('winners').textContent = s.winners;
     let state = '';
-    if (now < new Date(s.start).getTime()) state = jst(s.start).md + ' 0:00 投票スタート';
+    if (now < new Date(s.start).getTime()) state = jst(s.start).md + ' ' + jst(s.start).hm.replace(/^0/, '') + ' 投票スタート';
     else if (now <= new Date(s.end).getTime()) state = 'ただいま投票受付中';
     else if (now < new Date(s.finalDate).getTime()) state = '投票は終了しました';
     else state = '結果発表中';
     $('senkyoState').textContent = state;
-    $('senkyoSched').innerHTML = '<span class="nw">途中経過は随時更新</span>　<span class="nw">結果発表 ' + jst(s.finalDate).md + '(' + jst(s.finalDate).wd + ')</span>';
+    $('senkyoSched').innerHTML = '<span class="nw">途中経過は随時更新</span>　<span class="nw">結果発表 ' + jst(s.finalDate).md + '(' + jst(s.finalDate).wd + ')ごろ</span>';
     $('senkyoNote').textContent = '投票すると' + jst(s.couponStart).md + '〜' + jst(s.couponEnd).md + 'に店内で使えるクーポンを獲得できます';
     const board = $('board');
     for (let i = 0; i < 12; i++) {
