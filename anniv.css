@@ -653,3 +653,21 @@ body::after{background-image:radial-gradient(circle,rgba(255,255,255,.55) 0 2px,
 .cp--disney .gift__img{aspect-ratio:8/9}
 .cp--disney .gift__img img{object-fit:cover}
 .tile__img--photo img{object-fit:cover;object-position:50% 20%}
+
+/* ===== 終了したキャンペーンはコンパクトに(anniv.js が data-state="closed" と .cp__closed を付ける) ===== */
+.cp[data-state="closed"]{padding-top:36px;padding-bottom:calc(var(--r) + 36px)}
+.cp[data-state="closed"]>*:not(.cp__head):not(.cp__ttl):not(.cp__closed):not(.tease){display:none}
+.cp[data-state="closed"] .cp__no{font-size:64px;-webkit-text-stroke:3px var(--ink)}
+.cp[data-state="closed"] .cp__no small{margin-bottom:6px;font-size:14px}
+.cp[data-state="closed"] .cp__pal{width:48px}
+.cp[data-state="closed"] .cp__ttl{margin-top:10px;font-size:24px}
+.cp[data-state="closed"] .cp__en{display:none}
+.cp[data-state="closed"] .tease{margin-top:64px}
+.cp__closed{display:flex;align-items:center;gap:14px;max-width:520px;margin:16px auto 0;padding:12px 18px 12px 12px;background:#fff;color:var(--ink);border-radius:20px;text-align:left}
+.cp__closed img{flex:none;width:84px;height:84px;object-fit:cover;object-position:50% 30%;border-radius:14px;filter:grayscale(.6);opacity:.85}
+.cp__closed p{line-height:1.5}
+.cp__closed b{display:block;font-weight:800;font-size:16px}
+.cp__closed p>span{display:block;margin-top:2px;font-weight:600;font-size:15px;color:#5C6166}
+.tile.is-closed{filter:grayscale(.8);opacity:.7}
+.tile.is-closed .tile__who{color:var(--ink)}
+.rail a.is-closed,nav a.is-closed:not(.tile){opacity:.55}

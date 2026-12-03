@@ -10,7 +10,10 @@
     return (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '(' + WEEK[d.getUTCDay()] + ')';
   }
 
-  const now = Date.now();
+  // 確認用: ページURLに ?now=2026-12-04T00:00 を付けると、その日時の表示になる
+  const q = new URLSearchParams(location.search).get('now');
+  const qt = q ? new Date(q.length <= 16 ? q + (q.length <= 10 ? 'T00:00' : '') + ':00+09:00' : q).getTime() : NaN;
+  const now = isNaN(qt) ? Date.now() : qt;
   document.querySelectorAll('.cp[data-start]').forEach((sec) => {
     const start = new Date(sec.dataset.start).getTime();
     const end = new Date(sec.dataset.end).getTime();
@@ -21,7 +24,24 @@
     sec.dataset.state = state;
     const label = sec.querySelector('.cp__state');
     if (label) label.textContent = text;
+    if (state === 'closed') closeCompact(sec);
   });
+
+  /** 終了したキャンペーンを小さな「終了しました」カードにたたみ、目次のタイル・メニューも終了表示にする */
+  function closeCompact(sec) {
+    const ph = sec.querySelector('.gift__img img');
+    const box = document.createElement('div');
+    box.className = 'cp__closed';
+    box.innerHTML = (ph ? '<img src="' + ph.getAttribute('src') + '" alt="" width="96" height="96">' : '') +
+      '<p><b><span class="nw">キャンペーンは</span><span class="nw">終了しました</span></b><span></span></p>';
+    box.querySelector('p > span').textContent = sec.dataset.closedNote || 'たくさんのご参加ありがとうございました';
+    sec.querySelector('.cp__ttl').after(box);
+    document.querySelectorAll('a[href="#' + sec.id + '"]').forEach((a) => {
+      a.classList.add('is-closed');
+      const who = a.querySelector('.tile__who');
+      if (who) who.textContent = '終了しました';
+    });
+  }
 })();
 
 /* ===== おたのしみの仕掛け ===== */
